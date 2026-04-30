@@ -1,12 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════════════
 // ARKEN Compiler — Abstract Syntax Tree
-//
-// Cada enum/struct aquí representa un nodo del árbol sintáctico.
-// El parser produce un `Program`; el intérprete lo consume.
-//
-// Convención de nombres:
-//   Stmt  = sentencia  (no produce valor: let, if, for, while, return…)
-//   Expr  = expresión  (produce valor: 1+2, foo(), obj.campo…)
 // ═══════════════════════════════════════════════════════════════════════════
 
 use crate::lexer::token::Span;
@@ -291,7 +284,7 @@ pub struct BinaryExpr {
     pub span:  Span,
 }
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub enum BinaryOp {
     // Aritméticos
     Add, Sub, Mul, Div, Mod,
@@ -325,7 +318,7 @@ pub struct UnaryExpr {
     pub span:    Span,
 }
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub enum UnaryOp {
     Neg,  // -x
     Not,  // !x
@@ -349,7 +342,7 @@ pub enum AssignTarget {
     Index(Box<IndexExpr>),              // `arr[i] = ...`
 }
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub enum AssignOp {
     Assign,     // =
     AddAssign,  // +=

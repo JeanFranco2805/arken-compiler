@@ -1,10 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════════════
 // ARKEN Compiler — Recursive Descent Parser
-//
-// Estrategia: descenso recursivo manual.
-// Entrada:  Vec<Token>  (output del Lexer)
-// Salida:   Program     (raíz del AST)
-//
 // ═══════════════════════════════════════════════════════════════════════════
 
 use crate::lexer::token::{Span, Token, TokenKind};
