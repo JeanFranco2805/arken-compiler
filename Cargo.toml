@@ -1,0 +1,10 @@
+[package]
+name    = "arken-compiler"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "arken"
+path = "src/main.rs"
+
+[dependencies]
