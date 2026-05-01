@@ -445,8 +445,9 @@ impl SemanticChecker {
 
                 for (i, (arg, expected)) in c.args.iter().zip(param_types.iter()).enumerate() {
                     let arg_ty = self.infer_expr(arg);
-                    if !arg_ty.is_compatible_with(expected) && arg_ty != ArkenType::Unknown {
-                        self.error(format!(
+                    if expected != &ArkenType::Unknown
+                        && !arg_ty.is_compatible_with(expected)
+                        && arg_ty != ArkenType::Unknown {                        self.error(format!(
                             "argumento {} incorrecto: se esperaba `{}`, se pasó `{}`",
                             i + 1, expected, arg_ty
                         ), arg.span().clone());
@@ -532,9 +533,9 @@ impl SemanticChecker {
                     self.error(format!("`+` no soportado para `{}`", l), b.span.clone());
                     return ArkenType::Unknown;
                 }
-                if !l.is_compatible_with(&r) && r != ArkenType::Unknown {
+                if !r.supports_arithmetic() && r != ArkenType::Unknown {
                     self.error(format!(
-                        "tipos incompatibles en `+`: `{}` y `{}`", l, r
+                        "`{}` requiere Int o Float, encontré `{}`", b.op, r
                     ), b.span.clone());
                     return ArkenType::Unknown;
                 }

@@ -39,7 +39,7 @@ impl ArkenType {
             other    => ArkenType::Class(other.to_string()),
         }
     }
-    
+
     pub fn is_compatible_with(&self, other: &ArkenType) -> bool {
         if self == other { return true; }
         if matches!(self, ArkenType::Null) {
